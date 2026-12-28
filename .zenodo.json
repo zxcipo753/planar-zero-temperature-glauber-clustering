@@ -1,0 +1,26 @@
+{
+  "title": "Clustering in zero-temperature Glauber dynamics on the square lattice",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "v1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "For zero-temperature Glauber dynamics on the square lattice with independent rate-one clocks and fair tie breaking, we prove that the density of disagreeing bonds tends to zero for every initial Bernoulli density in [0,1]. Equivalently, every fixed finite window is monochromatic with probability tending to one, without time averaging. This proves the clustering conjecture of Camia, De Santis and Newman and extends it to biased product laws. At density 1/2 the spin law converges weakly to the equal mixture of the two constant configurations, while almost surely every site flips infinitely often. The proof combines an entropy bound, local concentration of the cut density, exchanges of consecutive steps along domain walls and a planar crossing argument using positive association. For general biased input, clustering leaves the limiting mixture weight and almost sure fixation undecided.",
+  "keywords": [
+    "Glauber dynamics",
+    "stochastic Ising model",
+    "clustering",
+    "domain walls",
+    "interacting particle systems"
+  ]
+}

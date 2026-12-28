@@ -1,0 +1,1162 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype}
+\usepackage[textwidth=152mm,textheight=236mm,top=27mm,footskip=12mm]{geometry}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{
+  pdftitle={Clustering in zero-temperature Glauber dynamics on the square lattice},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Clustering for all initial product densities on the square lattice},
+  pdfkeywords={Glauber dynamics, stochastic Ising model, clustering, domain walls}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\newcommand{\T}{\mathbb T}
+\newcommand{\law}{\mathcal L}
+\newcommand{\plus}{\boldsymbol{+}}
+\newcommand{\minus}{\boldsymbol{-}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\textup{doi:}\nolinkurl{#1}}}}
+\DeclareMathOperator{\opp}{opp}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{13pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\urlstyle{same}
+
+\title{Clustering in zero-temperature\\
+Glauber dynamics on the square lattice}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For zero-temperature Glauber dynamics on the square lattice with fair
+tie breaking, we prove that the probability of a disagreement between
+any two fixed sites tends to zero. The limit holds without time averaging
+for every initial Bernoulli density. This proves the clustering conjecture
+of Camia, De Santis and Newman and extends it to biased product laws.
+At density $1/2$ the law converges weakly to the equal mixture of the
+two constant configurations, although every site flips infinitely often
+almost surely. The proof compares two effects at the same deterministic
+times. A positive limiting density of disagreements would force an
+interface near the origin with high probability. An entropy estimate
+makes the measure on rooted interfaces nearly invariant under adjacent
+exchanges of steps. It follows that the interface carries long, nearly
+straight paths of both signs. Positive association and planar intersection
+then give a contradiction.
+\end{abstract}
+
+\section{Clustering and fixation}\label{sec:intro}
+
+At time zero give the sites of $\Z^2$ independent spins in $\{-1,+1\}$,
+with probability $p$ of $+1$. Each site has an independent rate-one
+Poisson clock. At a ring the spin takes the majority sign of its four
+nearest neighbours, with a fresh fair sign in case of a tie. The clocks,
+tie signs and initial spins are mutually independent. Write $\sigma_t$ for
+the configuration at time $t$ and $\PP_p$ for the joint law. With $e_1,e_2$
+the coordinate unit vectors, the mean number of disagreeing bonds per
+site is
+\[
+ e(t)=\sum_{i=1}^2\PP_p\bigl(\sigma_t(0)\ne\sigma_t(e_i)\bigr).
+\]
+Each unoriented bond is counted from its base in the positive coordinate
+direction. We call a disagreeing bond a \emph{cut}.
+
+\begin{theorem}[Planar clustering]\label{thm:clustering}
+For every $p\in[0,1]$, we have $\lim_{t\to\infty}e(t)=0$. Equivalently,
+for every nonempty finite $B\subset\Z^2$,
+\begin{equation}\label{eq:window}
+ \lim_{t\to\infty}\PP_p\bigl(\sigma_t\text{ is constant on }B\bigr)=1.
+\end{equation}
+In particular, for all fixed $x,y\in\Z^2$,
+$\PP_p(\sigma_t(x)\ne\sigma_t(y))\to0$ as $t\to\infty$.
+\end{theorem}
+
+For the symmetric start, Camia, De Santis and Newman conjectured both
+formulations in Remark~5.1, equations~(25)--(26), of their
+\href{https://arxiv.org/abs/math/0103050}{2001 preprint}, published in
+2002~\cite{CDN}. They proved that the cluster of the origin grows
+without bound almost surely and that in any fixed square the probability
+of each constant pattern has limit inferior at least $1/4$
+\cite[Proposition~3.1 and Theorem~3]{CDN}. Even an infinite cluster can
+have a boundary close to the origin. Parallel stripes of alternating
+signs, each at least two sites wide, form an absorbing configuration.
+The question is whether a positive density of such boundaries can
+persist from an independent start.
+
+Let $\lambda_b=b\delta_{\plus}+(1-b)\delta_{\minus}$,
+$0\le b\le1$, where $\plus,\minus$ are the constant configurations.
+Clustering concerns a snapshot at time $t$. The following consequence
+also describes how the spins evolve along a single trajectory.
+
+\begin{corollary}\label{cor:weak}
+Every subsequential weak limit of $\law_p(\sigma_t)$ is a mixture
+$\lambda_b$. At $p=1/2$,
+\begin{equation}\label{eq:fair}
+ \law_{1/2}(\sigma_t)\ \Longrightarrow\
+ \tfrac12\delta_{\plus}+\tfrac12\delta_{\minus},
+ \qquad t\to\infty,
+\end{equation}
+and almost surely every site flips infinitely often.
+\end{corollary}
+
+Nanda, Newman and Stein~\cite{NNS} proved the infinite-flipping
+assertion. We recover it from clustering and spatial ergodicity in
+Section~\ref{sec:limits}. For general $p$, a unique limiting mixture
+exists precisely when $a_p(t)=\PP_p(\sigma_t(0)=+1)$ converges.
+
+For each $d\ge2$, Fontes, Schonmann and Sidoravicius~\cite{FSS} proved
+almost sure fixation at plus for $p$ sufficiently close to one.
+The folklore conjecture stated by Morris~\cite[Conjecture~1]{Morris}
+asks for fixation for every $p>1/2$, meaning that each site is
+eventually always plus, with a last change time that may depend on the
+site. Morris proved that the critical density for plus fixation tends
+to $1/2$ as $d\to\infty$. The strict-majority fixation conjecture,
+uniqueness of the planar limiting mixture weight for general biased
+input, and clustering for all initial densities in dimensions $d\ge3$
+remain open.
+
+\subsection*{Why the length of the interface matters}
+
+Translate a periodic pattern of three plus columns followed by two
+minus columns uniformly over its period, then rotate it by a quarter-turn
+with probability $1/2$. The resulting law is stationary and invariant
+under lattice rotations. In a six-by-six square, a complete plus column
+and a complete plus row each occur with probability $1/2$, yet they
+never occur together. This violates positive association, a property
+preserved by the dynamics from a product law. The difficulty is to
+find long paths in two transverse directions when interfaces can bend.
+
+Suppose a positive cut density survives. Sections~\ref{sec:times}
+and~\ref{sec:concentration} find deterministic times $s\in[T,2T]$ at
+which the cut density in a box of radius $c\sqrt T$ is close to its
+limiting value for every fixed $c>0$. The same entropy bound controls
+the effect of local changes on interfaces of length $m\sim\sqrt T$.
+Section~\ref{sec:junctions} bounds the cost of discarding paths through
+four-way junctions. Proposition~\ref{prop:exchange} exchanges consecutive
+steps of a path by flipping a single spin. Its error must be $o(1/m)$,
+since bringing two arbitrary steps to the front can take order $m$
+exchanges.
+
+Comparing pairs of steps forces most rooted paths to be long and
+nearly straight. A central arc gives a long path of each sign in the
+same narrow strip. Association and a quarter-turn give two transverse
+plus paths with probability bounded away from zero. They exclude
+every such minus path. The product law supplies concentration after
+fixed-time truncation and initial positive association. We return to
+these two properties in Section~\ref{sec:limits}.
+
+\clearpage
+\section{Energy, entropy and the choice of time}\label{sec:times}
+
+The cases $p=0,1$ are immediate. Fix $0<p<1$. On the torus
+$\T_n=(\Z/n\Z)^2$, $n\ge5$, run the same dynamics with the same product
+start. Put $N=n^2$, let $K(\sigma)$ count unoriented cuts and write
+$\mu_t$ for the torus law. Its mean cut density is
+$e_n(t)=N^{-1}\E_{\mu_t}K$.
+
+\subsection{Comparison with the lattice}
+
+To determine a spin up to time $h$, trace backwards through clock rings
+to the neighbours whose spins determine the next update. From any fixed
+site the expected number of nearest-neighbour walks of length $b$ with
+the required strictly decreasing ring times in $[0,h]$ is at most
+\begin{equation}\label{eq:causal}
+ 4^b\,\frac{h^b}{b!}.
+\end{equation}
+For each walk the ordered time simplex has volume $h^b/b!$. Repeated
+visits to a site require distinct points of its Poisson process, so the
+same formula follows from the factorial moments in that case. The bound
+tends to zero with $b$ for fixed $h$. The exploration is finitely
+branching and hence almost surely finite. Taking all sites and all
+integer horizons constructs the lattice process simultaneously at all
+times. The construction commutes with translations and quarter-turns.
+
+Couple the lattice and torus data inside a fundamental square centred
+at the origin. For either endpoint of a central bond, a discrepancy by
+time $h$ requires a backward walk reaching the boundary. In particular
+$e_n\to e$ uniformly on compact intervals. We will use growing horizons
+\begin{equation}\label{eq:horizon}
+ H=2^J,\qquad n=n_J=H^3,\qquad
+ \sup_{0\le t\le H}|e_{n_J}(t)-e(t)|=o(1).
+\end{equation}
+Indeed, taking $b=\lfloor n/4\rfloor$ in \eqref{eq:causal} bounds the
+error by $4(4\mathrm e H/b)^b$ for large $J$.
+
+Let $\ell_z=\ell_z(\sigma)$ be the number of neighbours with sign opposite
+to $\sigma(z)$, and let $\sigma^z$ denote the state after flipping $z$.
+The flip changes $K$ by $4-2\ell_z$. Its rate is $1/2$ for $\ell_z=2$
+(a tie), one for $\ell_z>2$ (a strict flip), and zero otherwise. Thus
+$e_n$ is nonincreasing, and so is $e$ by the comparison above. Set
+\[
+ e_*=\lim_{t\to\infty}e(t).
+\]
+Our task is to exclude $e_*>0$. The only times used for detailed
+geometric estimates will be chosen from the deterministic laws $\mu_t$.
+
+\subsection{A bound for reversible moves}
+
+For any probability measure $\mu$ on the torus spin configurations put
+\begin{equation}\label{eq:DS}
+ \begin{aligned}
+ D(\mu)&=\frac1N\sum_{\sigma,z:\,\ell_z=2}
+      \bigl(\sqrt{\mu(\sigma)}-\sqrt{\mu(\sigma^z)}\bigr)^2,\\
+ S(\mu)&=\frac1N\sum_{\sigma,z:\,\ell_z>2}\mu(\sigma).
+ \end{aligned}
+\end{equation}
+Both orientations of each tie pair occur in $D$. We abbreviate
+$D(\mu_t),S(\mu_t)$ to $D(t),S(t)$. Energy controls strict flips.
+To control the mass imbalance across tie moves, we also use the
+entropy per site $h_n(t)=-N^{-1}\sum_\sigma\mu_t(\sigma)\log\mu_t(\sigma)$.
+
+\begin{lemma}\label{lem:entropy}
+For every fixed $\beta>0$,
+\begin{equation}\label{eq:entropy}
+ -e_n'(t)\ge 2S(t),\qquad
+ (h_n-\beta e_n)'(t)\ge D(t)-\exp(-2\beta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first bound follows from the change in $K$. Every state has
+positive mass at finite times, since there is positive probability of
+no ring on the torus. In the forward equations a transition from mass
+$u$ to mass $v$, at rate $q$ and with energy decrease $a$, contributes
+$q u(\log(u/v)+\beta a)$ to $N(h_n-\beta e_n)'$.
+An unordered tie pair contributes
+\[
+ \tfrac12(u-v)\log(u/v)\ge 2(\sqrt u-\sqrt v)^2 .
+\]
+This follows from $\log x\ge2(x-1)/(x+1)$ at the larger of the two
+square-root ratios. The right side covers both ordered terms of $ND$.
+For a strict flip, $q=1$ and $a\ge2$. Minimizing over $u$ gives
+\[
+ u\log(u/v)+\beta a u\ge -v\exp(-1-\beta a).
+\]
+There are at most $N$ incoming strict flips at each target state.
+Summing and dividing by $N$ proves the claim.
+\end{proof}
+
+\subsection{Two estimates at the same time}
+
+A path comparison will use small instantaneous dissipation. A spatial
+average will need the accumulated mass imbalance up to that same time.
+The following selection gives both.
+
+\begin{lemma}\label{lem:time}
+Along the tori in \eqref{eq:horizon} there exist $T=T_J\to\infty$
+and deterministic $s=s_J\in[T,2T]\subset[1,H]$ such that
+\begin{equation}\label{eq:selection}
+ T\bigl(D(s)+S(s)\bigr)=o(1),\qquad
+ \int_0^s\sqrt{D(t)}\dd t=o(\sqrt T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first show
+\begin{equation}\label{eq:little}
+ \int_0^H\bigl(D(t)+S(t)\bigr)\dd t=o(J).
+\end{equation}
+For fixed $t_0$ the integral up to $t_0$ is at most $3t_0$, since
+$D\le2$ and $S\le1$. Apply \eqref{eq:entropy} with $\beta=\log H$
+on $[t_0,H]$. As $0\le h_n\le\log 2$, the remaining integral is at most
+\[
+ \log 2+\bigl(\log H+\tfrac12\bigr)
+       \bigl(e_n(t_0)-e_n(H)\bigr)+H^{-1}.
+\]
+After division by $J$, the limit superior is at most
+$(\log 2)(e(t_0)-e_*)$ by \eqref{eq:horizon}. Now let $t_0\to\infty$.
+Keeping only the energy drop after $t_0$ gives the little-oh in
+\eqref{eq:little}.
+
+For $0\le i<J$ and $0\le j<J$ define
+\[
+ A_i=\int_{2^i}^{2^{i+1}}\bigl(D(t)+S(t)\bigr)\dd t,\qquad
+ B_j=\sum_{i=0}^j2^{-(j-i)/2}\sqrt{A_i}.
+\]
+The geometric sum and Cauchy--Schwarz give
+$\sum_j B_j\le C\sum_i\sqrt{A_i}\le C\sqrt{J\sum_i A_i}=o(J)$.
+Choose $j$ minimizing $B_j$ over $\lfloor J/2\rfloor\le j<J$.
+Then $\sqrt{A_j}\le B_j=o(1)$. Set $T=2^j$ and choose $s\in[T,2T]$
+with $D(s)+S(s)\le A_j/T$. A second application of Cauchy--Schwarz
+on each dyadic interval gives
+\[
+ \int_0^s\sqrt{D(t)}\dd t
+ \le\sqrt2+\sum_{i=0}^j2^{i/2}\sqrt{A_i}
+ =\sqrt2+\sqrt T\,B_j.\qedhere
+\]
+\end{proof}
+
+Henceforth $n,T,s$ follow this sequence as $J\to\infty$. Take
+\begin{equation}\label{eq:m}
+ m=2\lfloor\sqrt T/2\rfloor,\qquad m\sim\sqrt T,\qquad n/m\longrightarrow\infty.
+\end{equation}
+In particular $m^2(D(s)+S(s))\to0$. Constants denoted by $C$ may
+change from line to line.
+
+\section{Spatial concentration on the interface scale}\label{sec:concentration}
+
+For fixed $c>0$ set $R=\lfloor cm\rfloor$. In the centred fundamental
+square define a tent weight $w(x)=(R-\|x\|_\infty)_+$, where
+$r_+=\max(r,0)$. Its mass and the corresponding local cut density are
+\[
+ M=\sum_x w(x)=\sum_{j=1}^R(2j-1)^2=\frac{4R^3-R}{3},\qquad
+ F_R=\frac1M\sum_{x,i}w(x)\ind_{\{\sigma(x)\ne\sigma(x+e_i)\}},
+\]
+where $i$ ranges over $1,2$. Translation invariance gives
+$\E_{\mu_t}F_R=e_n(t)$. We need control of the fluctuations at $s$,
+when the spins inside this growing square may be strongly dependent.
+
+\begin{proposition}\label{prop:local}
+For each fixed $c>0$, $\E_{\mu_s}|F_R-e_*|\to0$.
+\end{proposition}
+
+\begin{proof}
+Put $V=|F_R-e_*|$. At a tie two incident cuts disappear and two
+appear. The four weights are $w(z),w(z),w(z-e_1),w(z-e_2)$.
+Their range is at most one, so a tie changes $V$ by at most $2/M$.
+Only $O(R^2)$ sites can affect $V$. Pairing the two directions of a
+tie, its contribution summed over all ties to $(\E_{\mu_t}V)'$ is
+\[
+ \frac14\sum_{\sigma,z:\,\ell_z=2}
+  \bigl(\mu_t(\sigma)-\mu_t(\sigma^z)\bigr)
+  \bigl(V(\sigma^z)-V(\sigma)\bigr).
+\]
+For each fixed $z$, factoring the first difference through square roots
+and applying Cauchy--Schwarz yields
+\begin{equation}\label{eq:current}
+ \sum_{\sigma:\,\ell_z=2}|\mu_t(\sigma)-\mu_t(\sigma^z)|
+ \le \sqrt{D(t)}
+    \left(\sum_{\sigma:\,\ell_z=2}
+      \bigl(\sqrt{\mu_t(\sigma)}+\sqrt{\mu_t(\sigma^z)}\bigr)^2
+    \right)^{1/2}
+ \le 2\sqrt{D(t)}.
+\end{equation}
+Translation invariance identifies the first squared factor with $D(t)$.
+Thus the absolute tie contribution is at most $C\sqrt{D(t)}/R$.
+For a strict flip we bound the change by the sum of the four incident
+weights divided by $M$. Those sums over all $z$ total $4M$, so the
+absolute strict contribution is at most $4S(t)$. By \eqref{eq:entropy},
+for any fixed $t_0\le s$,
+\begin{equation}\label{eq:transport}
+ \E_{\mu_s}V\le \E_{\mu_{t_0}}V+
+ \frac C R\int_0^s\sqrt{D(t)}\dd t+2\bigl(e_n(t_0)-e_n(s)\bigr).
+\end{equation}
+
+At fixed $t_0$, $\E_{\mu_{t_0}}|F_R-e(t_0)|\to0$. Indeed, truncate the
+calculation for each bond to the radius-$b$ neighbourhood of its
+endpoints, with a fixed exterior. By \eqref{eq:causal} the mean error
+of the weighted sum tends uniformly to zero as $b\to\infty$ for
+large $n$. The truncated variables for disjoint neighbourhoods use
+independent data. Each bond has only $O_b(1)$ others with overlapping
+neighbourhoods, and $\max_x w(x)/M=O(R^{-2})$. The variance of the
+truncated average is therefore $O_b(R^{-2})$. Take $J\to\infty$ first,
+then $b\to\infty$, using \eqref{eq:horizon} for the mean.
+
+By \eqref{eq:selection} the middle term on the right of
+\eqref{eq:transport} tends to zero. Since $e_n(s)\to e_*$, the limit
+superior of the left side is at most $3(e(t_0)-e_*)$. Letting
+$t_0\to\infty$ proves the claim.
+\end{proof}
+
+\section{Four-way junctions}\label{sec:junctions}
+
+Draw a dual edge across every cut, with dual vertices at the centres
+of lattice faces. The number of sign changes around each face is even.
+A dual vertex thus has degree zero, two or four. Call a vertex of
+degree four a \emph{junction}, and let $X(\mu)$ be the expected number
+of junctions divided by $N$. Write $X(t)=X(\mu_t)$.
+
+An arc of $m$ edges has $m+1$ opportunities to meet a junction.
+We need $mX(s)\to0$. A junction with a short straight arm determines
+a row of spins that can be removed up to a strict flip. Junctions with
+four long straight arms are sparse for geometric reasons.
+
+\subsection{The cost of an exposed run}
+
+Fix a coordinate direction with orientation and one perpendicular
+direction. In a periodic row parallel to the first direction, a
+\emph{cap} is a maximal constant run of length $r<n$ whose neighbours
+in the designated perpendicular direction all have the opposite sign.
+Its first site is defined by the orientation. Let $\mathcal C(\sigma)$
+be the set of these runs for the two fixed directions.
+
+\begin{lemma}\label{lem:cap}
+For any torus law $\mu$, with $D=D(\mu)$ and $S=S(\mu)$,
+\begin{equation}\label{eq:cap}
+ \frac1N\E_\mu\sum_{I\in\mathcal C(\sigma)}\frac1{|I|^2}
+ \le 6(D+S).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with a cap of length $r$ in $\sigma_0$. Inspect its sites in order,
+flipping ties until the first strictly unstable site, where we stop.
+At each inspection the predecessor and the designated transverse
+neighbour are opposite to the inspected spin. At the last site the
+successor is opposite as well, so the procedure stops. This is a
+deterministic sequence of states. There is no condition on the order
+of future clock rings.
+
+Index inspections by $i=0,\ldots,q$ with stop $q<r$. Write $\sigma_i$
+for the state at inspection $i$, and put
+\[
+ b_i=\bigl|\sqrt{\mu(\sigma_i)}-\sqrt{\mu(\sigma_{i+1})}\bigr|
+ \quad(i<q),\qquad b_q=\sqrt{\mu(\sigma_q)}.
+\]
+Telescoping bounds $\sqrt{\mu(\sigma_0)}$ by $\sum_i b_i$.
+Cauchy--Schwarz with $\sum_{j=1}^r j^{-1/2}\le2\sqrt r$ now gives
+\begin{equation}\label{eq:charge}
+ \frac{\mu(\sigma_0)}{r^2}
+ \le \frac1{r^2}\left(\sum_{i=0}^q b_i\right)^2
+ \le 2\sum_{i=0}^q\frac{\sqrt{r-i}}{r^{3/2}}\,b_i^2 .
+\end{equation}
+Fix a state and an inspected site on the right. The forward run
+remaining at that site has visible length $j=r-i$, since its opposite
+successor has not been changed. Given $r$, undoing the preceding
+$r-j$ flips recovers the original state and cap uniquely. Over all
+possible $r$ the coefficient charged to this state and site is at most
+\[
+ 2\sqrt j\sum_{r\ge j}r^{-3/2}
+ \le 2\sqrt j\bigl(j^{-3/2}+2j^{-1/2}\bigr)\le6.
+\]
+Every squared term is a tie cost in $ND$ or a strict-site mass in
+$NS$. Summing \eqref{eq:charge} proves \eqref{eq:cap}.
+\end{proof}
+
+\subsection{Short arms and separated junctions}
+
+\begin{lemma}\label{lem:junction}
+For any torus law $\mu$ and integer $1\le L<n/4$,
+\begin{equation}\label{eq:junction}
+ X(\mu)\le L^{-2}+48L^2\bigl(D(\mu)+S(\mu)\bigr).
+\end{equation}
+Consequently $mX(s)\to0$.
+\end{lemma}
+
+\begin{proof}
+From a junction look along each of the four coordinate rays. The first
+dual edge crosses a pair of opposite spins. Follow the two rows of sites
+on the sides of the ray, comparing each successive pair with its
+predecessor. If a sign first changes after $r\le L$ constant pairs,
+choose a row that changes there. Its first $r$ spins form a cap.
+The initial alternating face gives the opposite predecessor, the other
+row supplies all transverse opposites, and the change gives the opposite
+successor. Figure~\ref{fig:cap} shows this correspondence.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=0.78cm,>=stealth]
+ \draw[line width=1pt,->] (-.93,0)--(4,0)--(4,1.05);
+ \draw[line width=1pt] (0,-1.05)--(0,1.05);
+ \fill (0,0) circle (2.2pt);
+ \node[below right,inner sep=2pt,font=\footnotesize] at (0,0) {$J$};
+ \foreach \x in {0.5,1.5,2.5,3.5}{
+    \node at (\x,0.57) {$+$};
+    \node at (\x,-0.57) {$-$};
+ }
+ \node at (-.5,.57) {$-$};
+ \node at (-.5,-.57) {$+$};
+ \node at (4.5,.57) {$-$};
+ \node at (4.5,-.57) {$-$};
+ \draw[thin] (.29,1.02)--(.29,1.17)--(3.71,1.17)--(3.71,1.02);
+ \node[above,font=\small] at (2,1.17) {cap of length four};
+\end{tikzpicture}
+\caption{\small A ray from a junction $J$ first turns after four pairs.
+The first spin of the cap and the two chosen directions locate $J$.}
+\label{fig:cap}
+\end{figure}
+
+The oriented cap and its specified side determine the junction.
+There are eight choices of direction and side. For $r\le L$,
+$1\le L^2/r^2$, so Lemma~\ref{lem:cap} bounds the expected number
+of junctions having a short ray, per site, by $48L^2(D+S)$.
+
+At each remaining junction the next $L$ vertices on each ray have degree
+two and straight continuation. Two such junctions cannot have sup
+distance at most $L$. If aligned, one lies on a straight arm of the
+other. Otherwise a horizontal arm of one and a vertical arm of the
+other require incompatible straight continuations at their intersection.
+The condition $L<n/4$ permits these comparisons in a common lift.
+The $L$-by-$L$ blocks of dual vertices with these junctions as lower
+left corners are disjoint, giving \eqref{eq:junction}.
+
+Take $L=\lceil B\sqrt m\rceil$ for fixed $B>0$. Multiplication of
+\eqref{eq:junction} by $m$ and \eqref{eq:selection} give
+$\limsup_{J\to\infty}mX(s)\le B^{-2}$. Let $B\to\infty$.
+\end{proof}
+
+\section{Exchanging two steps of a domain wall}\label{sec:exchange}
+
+A tie flip at the inside of a right angle can reverse the order of the
+two steps. To compare the probabilities of the two orders, we count
+all directed starting edges. This avoids conditioning the spin law on
+a particular interface. Two details matter. Short cycles contribute
+at many different lengths, and a flip can create a junction at a
+previously unvisited corner of the square.
+
+\subsection{The measure on rooted paths}
+
+Fix $2\le m<n/10$ and a torus law $\mu$. From each directed dual edge
+present in a configuration, continue without backtracking at vertices
+of degree two. Stop at length $m$ or upon the first return to the
+initial vertex, whichever comes first. Discard the root if any visited
+vertex is a junction, including the initial and terminal vertices.
+At most
+\begin{equation}\label{eq:discard}
+ 4(m+1)X(\mu)
+\end{equation}
+roots per site are discarded in expectation. Indeed, for a first
+junction at step $j\in\{0,\ldots,m\}$, there are at most four choices
+for the incident edge there. For $j=0$ use the starting edge. For
+$j>0$ use the incoming edge and trace back through degree-two vertices.
+
+A retained path is simple until it closes. A first repetition away
+from the start would require a third incident edge or immediate
+backtracking. Record a type $\tau$ (open or closed) and the word
+$w=(w_1,\ldots,w_k)$ of successive steps in $\{\pm e_1,\pm e_2\}$.
+A return at step $m$ counts as closed. Open words have length $m$.
+A short cycle is read just once for each directed starting edge.
+For a set $A$ of typed words define
+\[
+ \nu(A)=\frac1N\sum_\sigma\mu(\sigma)\,
+ \#\{\text{retained roots in }\sigma\text{ with }(\tau,w)\in A\}.
+\]
+The total mass before discarding is $2\E_\mu K/N\le4$. Include all
+words at each type and length, giving absent words mass zero. Thus
+a permutation of positions acts even on words that are not paths in
+any configuration. For a signed measure $\rho$ on this finite space
+use $\|\rho\|_1=\sum_{\tau,w}|\rho(\tau,w)|$.
+
+\begin{proposition}[Adjacent exchanges]\label{prop:exchange}
+For each type and length choose one pair of consecutive positions to
+interchange, or the identity. Let $\pi$ act on all words by these
+choices. Uniformly over the choices,
+\begin{equation}\label{eq:exchange}
+ \|\nu-\pi_*\nu\|_1
+ \le 16\sqrt D+16S+32D+32X=:\delta,
+\end{equation}
+where $D,S,X$ are evaluated at $\mu$. In particular, for $\mu=\mu_s$
+and $m$ as in \eqref{eq:m}, $m\delta=o(1)$.
+\end{proposition}
+
+\subsection{The corner move and its multiplicity}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exchange}]
+Work first with pairs consisting of a configuration and a retained
+root, of weight $\mu(\sigma)/N$ each. An identity choice or a pair
+of equal letters needs no move. Consecutive opposite letters are
+impossible. For a perpendicular pair $a,b$ let $A,B,C$ be the
+corresponding dual vertices and put
+\[
+ B=A+a,\qquad C=B+b,\qquad U=A+b.
+\]
+The dual square $ABCU$ surrounds a primal site $z$. Since $AB,BC$
+are present, $\ell_z\ge2$. We set aside strict sites for the moment.
+When $\ell_z=2$, flipping $z$ removes $AB,BC$ and adds $AU,UC$.
+The degrees at $A,C$ stay two, $B$ becomes empty and the degree at
+$U$ increases by two. Before the flip, $U$ has degree zero or two,
+since its two sides in the square are absent.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=1.12cm,>=stealth,
+   wall/.style={line width=0.95pt},every node/.style={font=\small}]
+ \foreach \d in {0,4,8}{
+  \begin{scope}[xshift=\d cm]
+   \draw[densely dashed,thin] (0,0) rectangle (1.4,1.4);
+   \draw[wall] (-.46,0)--(0,0) (1.4,1.4)--(1.86,1.4);
+   \node[below left,inner sep=2pt] at (0,0) {$A$};
+   \node[below right,inner sep=2pt] at (1.4,0) {$B$};
+   \node[above right,inner sep=2pt] at (1.4,1.4) {$C$};
+   \node[above left,inner sep=2pt] at (0,1.4) {$U$};
+   \fill (0,0) circle (1.5pt) (1.4,1.4) circle (1.5pt);
+   \fill (.7,.7) circle (1pt);
+   \node[right,inner sep=2pt] at (.7,.7) {$z$};
+   \ifnum\d=0
+     \draw[wall,->] (0,0)--(1.4,0);
+     \draw[wall,->] (1.4,0)--(1.4,1.4);
+     \fill (1.4,0) circle (1.5pt);
+     \node at (.7,-.75) {Original turn};
+   \else
+     \draw[wall,->] (0,0)--(0,1.4);
+     \draw[wall,->] (0,1.4)--(1.4,1.4);
+     \fill (0,1.4) circle (1.5pt);
+     \ifnum\d=4
+       \node at (.7,-.75) {Reversible exchange};
+     \else
+       \draw[wall] (-.46,1.4)--(0,1.4)--(0,1.86);
+       \node at (.7,-.75) {New junction};
+     \fi
+   \fi
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{\small The turn $AB,BC$ becomes $AU,UC$. In the middle
+panel $U$ was empty. On the right, two other edges were already
+incident to $U$ before the flip. Dashed sides are absent.}
+\label{fig:swap}
+\end{figure}
+
+If $U$ was empty, it could not already belong to the path. Replacing
+$B$ by $U$ preserves the endpoints, length and type and introduces
+no repetition. This gives a bijection, inverted by the same exchange
+in the flipped state. For the first pair the directed starting edge
+changes to $AU$. The new root is part of the map. The same argument
+covers the last pair and a return at step $m$. If $U$ had degree two,
+the flip creates a junction, even if $U$ was on a different part of
+the path. We set aside these roots as a second exception
+(Figure~\ref{fig:swap}).
+
+\emph{Recovering a root.}
+Fix the state $\sigma$, the site $z$ and the ordered pair $a,b$.
+They determine the oriented corner. Following the unique continuations
+in both directions gives either a chain bounded by junctions or a
+cycle. On a cycle of length at most $m$, any retained occurrence
+must have the closed type and precisely that cycle length. In every
+other case an occurrence must be open of length $m$. Thus the corner
+determines the type and length, which in turn determine the chosen
+swap position. Walking backwards to that position recovers at most
+one root. This is why the choice of position may depend on type and
+length but must be fixed across words of that type and length.
+
+\emph{Summing the costs.}
+There are eight ordered perpendicular pairs at a site. For the
+bijective part, summing absolute differences of the weights before
+projection to words costs at most
+\[
+ \frac8N\sum_{\sigma,z:\,\ell_z=2}|\mu(\sigma)-\mu(\sigma^z)|
+ \le16\sqrt D .
+\]
+Here we apply Cauchy--Schwarz over all states and sites together,
+so translation invariance is unnecessary. The mass set aside at
+strict sites is at most $8S$. For ties creating a junction use
+\[
+ \mu(\sigma)\le
+ 2\bigl(\sqrt{\mu(\sigma)}-\sqrt{\mu(\sigma^z)}\bigr)^2+2\mu(\sigma^z).
+\]
+The first term costs at most $16D$. In the second term the new
+junction $U$ and the ordered pair locate $z$. Undoing the flip
+recovers the source state, and the preceding uniqueness argument
+recovers the root. The second term thus costs at most $16X$.
+
+Projection to words can only decrease the sum norm. The exceptional
+mass and its permuted image together cost at most twice the exceptional
+mass. This proves \eqref{eq:exchange}. The final assertion follows
+from $m^2(D(s)+S(s))\to0$ and Lemma~\ref{lem:junction}.
+\end{proof}
+
+\section{Long paths are nearly straight}\label{sec:straight}
+
+Take $\mu=\mu_s$ and $\nu$ as above. We only compare pairs of
+positions. Permuting an entire word arbitrarily could take order $m^2$
+adjacent exchanges, more than \eqref{eq:exchange} allows.
+
+\subsection{Two positions and the displacement}
+
+For each type and length select an ordered pair of distinct positions.
+Move the first to the front and then the other to the second place,
+using at most $2m$ adjacent transpositions. Pad the shorter sequences
+with identities. Each step now acts simultaneously at every type and
+length. For permutations $g,h$, invariance of the sum norm gives
+\[
+ \|\nu-(gh)_*\nu\|_1\le
+ \|\nu-g_*\nu\|_1+\|\nu-h_*\nu\|_1.
+\]
+Thus for the resulting permutation $g$ we have
+\begin{equation}\label{eq:front}
+ \left|\int f\dd\nu-\int f\circ g\dd\nu\right|
+ \le 2m\delta=o(1)\qquad (|f|\le1).
+\end{equation}
+Every one-step comparison on the right uses the original measure.
+Intermediate words need not be realizable.
+
+Let $\opp(w)$ count ordered pairs $(i,j)$ with $w_i=-w_j$. On a retained
+path the first two letters cannot be opposite. Apply \eqref{eq:front}
+to $\ind_{\{w_1=-w_2\}}$, then average the
+chosen pair uniformly without replacement within each type and
+length. This yields a single bound covering all lengths,
+\begin{equation}\label{eq:opposites}
+ \int \frac{\opp(w)}{k(k-1)}\dd\nu\le 2m\delta=o(1).
+\end{equation}
+A closed path of length $k\le m<n$ has zero displacement in a planar
+lift. If $h$ of its steps are horizontal, the two signs of each axis
+occur equally often, so
+$\opp(w)=(h^2+(k-h)^2)/2\ge k^2/4$. Hence all closed words together
+have mass $o(1)$.
+
+On an open word put $P_r=\sum_{i=1}^r w_i$ for $0\le r\le m$ and
+$v=P_m/m$. We use Euclidean norm $|\cdot|$. Counting the two signs
+of each axis gives
+\[
+ |P_m|^2=h^2+(m-h)^2-2\opp(w)\ge m^2/2-2\opp(w).
+\]
+Consequently $|v|<1/2$ forces $\opp(w)>m^2/8$. By
+\eqref{eq:opposites} this occurs on a set of mass $o(1)$.
+
+\subsection{Fluctuations around the chord}
+
+\begin{lemma}\label{lem:chord}
+For every fixed $\varepsilon>0$,
+\begin{equation}\label{eq:chord}
+ \nu\left\{(\tau,w):\tau=\mathrm{open},\
+      \max_{0\le r\le m}|P_r-rv|>\varepsilon m\right\}=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Restrict $\nu$ to the open words, denoting this measure by $\nu_o$.
+Fix $r$ and let $a_i=\ind_{\{i\le r\}}-r/m$. We have
+$\sum_i a_i=0$ and $P_r-rv=\sum_i a_i w_i$. With
+$b=\int w_1\cdot w_2\dd\nu_o$, equation~\eqref{eq:front} gives
+\[
+ \left|\int w_i\cdot w_j\dd\nu_o-b\right|\le2m\delta
+ \quad (i\ne j).
+\]
+The diagonal terms in the second moment sum to at most $4m$.
+The common off-diagonal part is $-b\sum_i a_i^2$ and $|b|\le4$.
+Since $\sum_{i,j}|a_i a_j|\le m^2$,
+\begin{equation}\label{eq:second}
+ \int |P_r-rv|^2\dd\nu_o\le 8m+2m^3\delta=o(m^2)
+\end{equation}
+uniformly in $r$. Use this estimate on a grid in $\{0,\ldots,m\}$
+with gaps at most $\varepsilon m/4$, containing both endpoints and
+having size bounded in terms of $\varepsilon$ alone. The mass where
+a grid deviation exceeds $\varepsilon m/2$ is $o(1)$ by
+\eqref{eq:second}. Each increment of $P_r-rv$ has norm at most two.
+This controls all intermediate indices and proves \eqref{eq:chord}.
+\end{proof}
+
+Call a retained open path \emph{good} if $|v|\ge1/2$ and
+$\max_r|P_r-rv|\le\varepsilon m$. In each configuration send its
+root to the directed edge from vertex $m/2$ to vertex $m/2+1$ of
+the path, numbering the first vertex zero. This map is injective,
+since the degree-two continuations force the reverse walk.
+The expected number of all directed cut edges per site missed by
+the image is therefore
+\begin{equation}\label{eq:middle}
+ \frac{2\E_{\mu_s}K}N-\nu\{\text{good paths}\}=o(1).
+\end{equation}
+Indeed \eqref{eq:discard} and Lemma~\ref{lem:junction} handle the
+discarded roots, and the preceding estimates handle the rest.
+The map commutes with translations. Reindexing by the middle edge
+will allow us to find a good arc \emph{centred} near the origin.
+
+\section{The planar crossing argument}\label{sec:planar}
+
+Assume $e_*>0$. Fix $c=\varepsilon=10^{-4}$ and
+$R=\lfloor cm\rfloor$. Since $n/m\to\infty$, we work in the lift of
+$[-2m,2m]^2$ centred at zero. For a unit vector $u$ write $u^\perp$
+for its counterclockwise quarter-turn. Let $C^+(u)$ be the event that
+there is a nearest-neighbour plus path in this square satisfying
+\begin{equation}\label{eq:tube}
+ |x\cdot u^\perp|\le m/100\ \text{along the path},\qquad
+ x_{\mathrm{first}}\cdot u\le-m/8,\qquad x_{\mathrm{last}}\cdot u\ge m/8.
+\end{equation}
+Define $C^-(u)$ in the same way for minus paths. In this section
+probabilities refer to the torus law at the deterministic time $s$.
+
+\subsection{An interface supplies both signs}
+
+\begin{lemma}\label{lem:tubes}
+For a fixed finite set $\U$ of unit vectors,
+\begin{equation}\label{eq:both}
+ \PP\left(\bigcup_{u\in\U}\bigl(C^+(u)\cap C^-(u)\bigr)\right)
+ \longrightarrow 1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:local}, $F_R\ge e_*/2$ with probability
+tending to one. On this event at least $e_*M/(2R)$ cuts have their
+base sites in the support of $w$, because each cut has weight at most
+$R/M$. This lower bound is of order $R^2$. By translation invariance
+and \eqref{eq:middle}, the expected number of missed directed edges
+based there is $o(R^2)$, counting both orientations of the dual edge
+across each cut. Markov's inequality gives, with probability tending
+to one, a good path whose middle edge crosses one of these cuts.
+
+Write $y_r$ for its lifted vertices. Since
+$|y_{m/2}|\le\sqrt2R+2$, subtraction of the middle position gives
+\[
+ |y_r-(r-m/2)v|\le 2\varepsilon m+\sqrt2R+2 .
+\]
+For each sign list the endpoint of that sign on every successive
+crossed bond. At a straight continuation two successive listed sites
+are adjacent. At a turn they coincide or are diagonal corners of a
+face. In the diagonal case a third corner of the same sign joins
+them by two edges, as exactly two sign changes occur around that
+face. This constructs a nearest-neighbour path of each sign within
+distance two of the dual arc, with endpoints near its two ends.
+
+Take a finite Euclidean $10^{-3}$-net $\U$ of the unit circle and
+choose $u\in\U$ within $10^{-3}$ of $v/|v|$. Each primal path follows
+the segment parametrized by $(r-m/2)|v|u$ with error at most
+\[
+ (2\varepsilon+\sqrt2c+10^{-3})m+4<m/100
+\]
+for large $m$, including the comparisons at its endpoints.
+The ideal endpoint projections have magnitude $m|v|/2\ge m/4$.
+Both paths stay inside the lifted square and satisfy \eqref{eq:tube}
+in this same direction.
+\end{proof}
+
+\subsection{Association and transverse paths}
+
+The next argument uses association for the unconditioned spin law.
+Conditioning on a cut could destroy it. For instance, given that two
+i.i.d.\ spins differ, their plus indicators have covariance $-1/4$.
+
+\begin{lemma}\label{lem:association}
+At every deterministic time on the torus, any two increasing
+functions of the spins have nonnegative covariance.
+\end{lemma}
+
+\begin{proof}
+This is a case of Harris's correlation inequality~\cite{Harris}.
+We give a construction to keep track of the clock randomness.
+At each site use four independent rate-$1/2$ streams of proposals.
+Two propose plus, one when at least three neighbours are plus and
+the other when at least two are plus. The remaining two propose
+minus with the analogous thresholds for minus neighbours. When a
+threshold is met, the proposed spin is assigned. Otherwise nothing
+changes. The resulting flip rates are exactly those of our process.
+
+Each proposal is an increasing map of the input configuration.
+A plus proposal can only increase the spin and a minus proposal can
+only decrease it. Divide the time interval into small cells and use
+the indicator of at least one proposal in each stream and cell.
+Process these indicators in fixed order within each cell. The output
+is increasing in the independent initial spins, the plus indicators
+and the reversed minus indicators. Increasing functions of independent
+ordered bits have nonnegative covariance, by induction using conditional
+covariance given the last bit. For fixed $n$ and time the probability
+that some cell has two or more proposals tends to zero with the mesh.
+The resulting limit proves the assertion.
+\end{proof}
+
+By \eqref{eq:both}, for each sufficiently large $J$ there is a
+deterministic $u\in\U$ with $\PP(C^+(u))\ge1/(2|\U|)$. The direction
+can vary with $J$. The law and the square are invariant under
+quarter-turns. Both plus events are increasing, so
+\begin{equation}\label{eq:transverse}
+ \PP\bigl(C^+(u)\cap C^+(u^\perp)\bigr)
+ \ge \PP(C^+(u))^2\ge\frac1{4|\U|^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:intersection}
+The event $C^+(u)\cap C^+(u^\perp)$ excludes $C^-(b)$ for every
+unit vector $b$.
+\end{lemma}
+
+\begin{proof}
+Choose $a$ from $u,u^\perp$ so that $|\det(a,b)|\ge1/\sqrt2$.
+If the indicated paths exist, interpolate the plus path in direction
+$a$ and the minus path in direction $b$ by unit line segments.
+Write the interpolations as $P(t),Q(r)$, $0\le t,r\le1$. In the
+basis $(a,-b)$ let
+\[
+ P(t)-Q(r)=\alpha(t,r)a-\gamma(t,r)b .
+\]
+Decompose each path point into its axial and perpendicular parts.
+The two perpendicular parts have total norm at most $2m/100$.
+By the determinant formula,
+\[
+ |\alpha(t,r)-P(t)\cdot a|\le2\sqrt2\,m/100,\qquad
+ |\gamma(t,r)-Q(r)\cdot b|\le2\sqrt2\,m/100 .
+\]
+This error is less than $m/8$. Thus $\alpha$ is strictly negative
+on the left of the parameter square and strictly positive on the
+right. Likewise $\gamma$ is negative on the bottom and positive on
+the top.
+
+For completeness, these signs force a zero of the continuous field
+$(\alpha,\gamma)$. If it never vanished, its norm would have positive
+minimum. Subdivide so finely that on each small square all field
+values lie in one open half-plane through the origin. This is possible
+by uniform continuity. The signed shorter angle increments of the
+field at successive vertices of each small square sum to zero.
+Interior edges cancel in the sum over squares. On the outside
+boundary, traversed counterclockwise, the sum is $2\pi$. Indeed,
+on each side the field stays in its prescribed open half-plane and
+the four corners visit the four successive quadrants. This
+contradiction gives $P(t)=Q(r)$ for some $t,r$.
+
+Intersecting nearest-neighbour edges of the square lattice have a
+common vertex. Such a vertex cannot carry both signs.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:clustering}]
+By Lemma~\ref{lem:intersection} the event in \eqref{eq:transverse}
+is disjoint from the union in \eqref{eq:both}. The former has
+probability bounded away from zero and the latter has probability
+tending to one. This rules out $e_*>0$. Since $e(t)$ is nonincreasing
+on the lattice, its ordinary limit is zero. No time averaging enters
+the conclusion.
+
+For finite $B$ take a finite connected lattice graph containing $B$
+with edge set $K_B$. The event of nonconstancy on $B$ requires a cut
+in $K_B$, so its probability is at most $|K_B|e(t)$. Conversely,
+applying \eqref{eq:window} to the two coordinate bonds gives
+$e(t)\to0$.
+\end{proof}
+
+\section{Limiting laws and individual trajectories}\label{sec:limits}
+
+\begin{proof}[Proof of Corollary~\ref{cor:weak}]
+On a nonempty finite set $B$ let $d_{\mathrm{TV}}$ denote total variation
+distance, with the supremum over events convention. We have the exact
+identity
+\begin{equation}\label{eq:tv}
+ d_{\mathrm{TV}}\bigl(\law_p(\sigma_t|_B),\lambda_{a_p(t)}|_B\bigr)
+ =\PP_p\bigl(\sigma_t|_B\text{ is nonconstant}\bigr).
+\end{equation}
+Indeed, the mass of each constant pattern is at most the corresponding
+one-site marginal, so all excess mass is on nonconstant patterns.
+Theorem~\ref{thm:clustering} sends the right side to zero.
+On the compact product space $\{-1,+1\}^{\Z^2}$ convergence of the
+finite-dimensional marginals determines weak convergence. Along any
+sequence tending to infinity, convergence of $a_p(t)$ to $b$ therefore
+implies convergence of the laws to $\lambda_b$. Conversely, weak
+convergence implies convergence of the marginal by the one-site
+cylinder event. At symmetry, spin reversal gives $a_{1/2}(t)=1/2$
+for every $t$, proving \eqref{eq:fair}.
+
+Let $A^+$ and $A^-$ be the events that some site is eventually
+always plus or eventually always minus, respectively. For fixed $x,y$,
+the probability that they remain opposite from some time onward is at
+most
+\[
+ \PP_p\left(\liminf_{k\to\infty}
+    \{\sigma_k(x)\ne\sigma_k(y)\}\right)
+ \le\liminf_{k\to\infty}\PP_p(\sigma_k(x)\ne\sigma_k(y))=0 .
+\]
+There are countably many pairs, so $\PP_p(A^+\cap A^-)=0$.
+Each event is translation invariant in the independent, identically
+distributed site data consisting of the initial spin and marked
+Poisson clock. Hence each has probability zero or one. Indeed, a
+translation-invariant event can be approximated in probability by a
+finite-site event and compared with a disjoint translate of that
+approximation, giving independence from itself. At $p=1/2$ spin
+reversal makes the two probabilities equal, so both vanish.
+A site with finitely many flips is eventually constant. This proves
+simultaneous infinite flipping at every site almost surely.
+\end{proof}
+
+\subsection*{Late flips and bias}
+
+For any $p$ and fixed $h>0$, the expected number of flips at the origin
+during $[t,t+h]$ is bounded by
+\begin{equation}\label{eq:late}
+ \int_t^{t+h} e(r)\dd r\le h e(t)\longrightarrow0 .
+\end{equation}
+Indeed, the conditional flip rate is at most $\ell_0/2$, and
+$\E_p\ell_0=2e(r)$ by translation invariance. At symmetry, the
+vanishing probability of a flip during any fixed observation interval
+coexists with infinitely many flips. Equation~\eqref{eq:late} gives
+no summable bound on successive intervals.
+
+For $p>1/2$ one can couple the initial spins to the fair spins by
+common uniforms and use the same rings and tie signs in both systems.
+Every update preserves the order. Since every fair spin is plus at
+arbitrarily large times, no spin of the biased process can be
+eventually always minus. The remaining possibility of infinitely
+many flips is precisely the obstacle to plus fixation. Reversing
+signs gives the corresponding statement for $p<1/2$.
+
+\subsection*{What the initial law supplies}
+
+The role of the product assumption can be seen from a dependent
+example. Let $(B_y)$ be independent fair bits. Conditional on them,
+give sites independent spins with plus probabilities
+\[
+ q_x=\frac14+\frac1{10}\sum_{\|y-x\|_1\le1}B_y .
+\]
+Adjacent indicators of plus have covariance $1/200$, since the two
+sums share two bits. The law has full support on finite sets, is
+invariant under quarter-turns and translations, and is positively
+associated, since $+1$ occurs when an independent uniform
+$U_x$ exceeds $1-q_x$. Use the same rule on each torus. The causal comparison
+and the fixed-time truncation require just one extra layer of input
+sites. Disjoint enlarged neighbourhoods again use independent data,
+and the proposal construction preserves association. The rest of the
+clustering argument applies unchanged. Thus the two uses of the
+product law also allow some spatial dependence.
+
+\section{Two consequences for coupled processes}\label{sec:coupled}
+
+The cut density has two further interpretations. The first follows
+an individual disagreement through the dynamics. The second couples
+all initial densities using a single process with values in $[0,1]$.
+
+\subsection{The lifetime of a labelled cut}
+
+Give each initial cut its own label. When a site with $k$ opposite
+neighbours flips, $k$ incident cuts disappear and $4-k$ appear.
+Since $k\ge2$, we may match the new cuts injectively to the old ones.
+At each flip choose an injection uniformly using fresh independent
+randomness, move each matched label to its new cut and kill the
+unmatched labels. All other labels stay in place.
+
+Suppose $0<p<1$. Conditional on $\{0,e_1\}$ being a cut initially,
+write $\PP_*$ for the law including the extra choices and $\zeta$
+for this cut's label lifetime. Then
+\begin{equation}\label{eq:lifetime}
+ e(t)=4p(1-p)\PP_*(\zeta>t).
+\end{equation}
+To justify the construction, a chain of $b$ transfers from a given
+edge in $[0,t]$ requires $b$ ordered rings. At each step there are
+at most two choices of endpoint and four choices of the next edge.
+The bound $(8t)^b/b!$ applies in either time direction, as in
+\eqref{eq:causal}. Thus every cut at time $t$ has one initial label,
+and each initial label has at most one current location.
+
+For base sites $x,y$ let $M_t(x,y)$ count labels sent from cuts based
+at $x$ initially to cuts based at $y$ at time $t$. Translation
+invariance and summation of nonnegative terms give
+\[
+ e(t)=\sum_x\E_p M_t(x,0)=\sum_x\E_p M_t(0,-x).
+\]
+Each of the two possible starting bonds at zero is cut with probability
+$2p(1-p)$ and has the same conditional survival law by rotation.
+This proves \eqref{eq:lifetime}. Theorem~\ref{thm:clustering} implies
+that the lifetime is almost surely finite. It gives no bound on
+$\E_*\sqrt{\zeta}$.
+
+\subsection{Spatial variation in the median process}
+
+Start with independent uniform $[0,1]$ values $Y_0(x)$. At a ring
+omit one uniformly chosen neighbour and take the median of the other
+three values. This selects either middle order statistic of the four
+neighbours with equal probability, as in the zero-temperature variant
+of the median process of Amir, Baldasso and Beilin~\cite{ABB}.
+Thresholding by $Y_t(x)\le p$ commutes with the median of three.
+With two neighbours on each side of the threshold the omitted
+neighbour breaks the tie fairly. Thus the threshold process has the
+law of our spins with initial plus density $p$.
+
+Write $e_p(t)$ for $e(t)$ at density $p$. For any increasing
+$\phi\in C^1([0,1])$, integration over the thresholds between two
+values gives
+\begin{equation}\label{eq:median}
+ \sum_{i=1}^2\E\bigl|\phi(Y_t(0))-\phi(Y_t(e_i))\bigr|
+ =\int_0^1\phi'(p)e_p(t)\dd p\ \longrightarrow\ 0 .
+\end{equation}
+Here $0\le e_p(t)\le2$, so dominated convergence applies. Taking
+$\phi(u)=u$ shows that every subsequential weak limit is spatially
+constant almost surely. Its common value may be random. Concentration
+at $1/2$ would require further information.
+
+\section{Finite checks}\label{sec:checks}
+
+The proof above is analytic. The accompanying \texttt{verify.py}
+checks finite instances of the local constructions and identities.
+The table gives totals over all spin configurations at two torus
+sizes. A root is a directed edge. The last three columns count
+perpendicular pairs over \emph{all} adjacent positions of retained
+words, so a root can contribute more than once.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $m$ & States & Retained roots & Reversible & Strict & New junction\\
+\midrule
+3 & 5 & 512 & 3,312 & 2,304 & 5,040 & 576\\
+4 & 6 & 65,536 & 438,272 & 303,616 & 829,440 & 216,064\\
+\bottomrule
+\end{tabular}
+\end{center}
+These small tori test local rules with $m\ge n$. Winding cycles are
+distinguished from closed paths of zero displacement. The checks
+include inverse exchanges, the uniqueness of a root for a specified
+corner and position, and the same-sign connections on both sides of
+a path. Three further configurations on the torus of side $120$ use
+$m=10$ and $L=7$, within the geometric range of the proof.
+
+A separate test illustrates the role of the square-root term in
+\eqref{eq:exchange}. On the torus of side $900$, take a plus stripe
+of width $450$ and extend it by one column over $r$ consecutive rows.
+All other spins are minus. Translate uniformly and give $r$ probability
+$f_r^2/Z$, where $f_r=\max(0,\min\{r-1,81-r\})$ and
+$Z=\sum_r f_r^2=42680$. There are four ties, no strict sites and no
+junctions. The two extensions and two shortenings give
+$ND=4\sum_{r=1}^{80}(f_{r+1}-f_r)^2/Z$. At $m=84$, enumerating
+directed windows on both walls gives, for the first transposition,
+\[
+ ND=\frac{8}{1067},\qquad
+ N\|\nu-\pi_*\nu\|_1=\frac{320}{1067}>32ND .
+\]
+This is a prescribed law. No claim is made that the dynamics visits
+it. The general exchange estimate, the choice of times, concentration
+in growing boxes and passage to the lattice all follow from the proofs
+above, independently of these calculations.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{ABB}
+G.~Amir, R.~Baldasso and N.~Beilin.
+Majority dynamics and the median process: Connections, convergence
+and some new conjectures.
+\emph{Stochastic Process. Appl.} \textbf{155} (2023), 437--458.
+\doi{10.1016/j.spa.2022.10.015}.
+
+\bibitem{CDN}
+F.~Camia, E.~De Santis and C.~M. Newman.
+Clusters and recurrence in the two-dimensional zero-temperature
+stochastic Ising model.
+\emph{Ann. Appl. Probab.} \textbf{12} (2002), no.~2, 565--580.
+\doi{10.1214/aoap/1026915616}.
+
+\bibitem{FSS}
+L.~R. Fontes, R.~H. Schonmann and V.~Sidoravicius.
+Stretched exponential fixation in stochastic Ising models at zero
+temperature.
+\emph{Comm. Math. Phys.} \textbf{228} (2002), no.~3, 495--518.
+\doi{10.1007/s002200200658}.
+
+\bibitem{Harris}
+T.~E. Harris.
+A correlation inequality for Markov processes in partially ordered
+state spaces.
+\emph{Ann. Probab.} \textbf{5} (1977), no.~3, 451--454.
+\doi{10.1214/aop/1176995804}.
+
+\bibitem{Morris}
+R.~Morris.
+Zero-temperature Glauber dynamics on $\Z^d$.
+\emph{Probab. Theory Related Fields} \textbf{149} (2011), nos.~3--4,
+417--434. \doi{10.1007/s00440-009-0259-x}.
+
+\bibitem{NNS}
+S.~Nanda, C.~M. Newman and D.~L. Stein.
+Dynamics of Ising spin systems at zero temperature.
+In \emph{On Dobrushin's Way. From Probability Theory to Statistical
+Physics}, Amer. Math. Soc. Transl. Ser.~2, vol.~198,
+American Mathematical Society, Providence, RI, 2000, pp.~183--194.
+\doi{10.1090/trans2/198/13}.
+\end{thebibliography}
+\end{document}
