@@ -135,7 +135,7 @@ def contour_tests(n, m):
     W = [(1 + bin(s).count("1") + s % 7) for s in range(1 << B.N)]
     Z = sum(w * w for w in W)
     mu = defaultdict(int)
-    D = S = X = 0
+    D = S = X = ties = 0
     for s, b in enumerate(W):
         G = get(s)
         assert all(len(q) in (0, 2, 4) for q in G)
@@ -144,6 +144,7 @@ def contour_tests(n, m):
         for x in range(B.N):
             k = B.count(s, x)
             S += b * b * (k > 2)
+            ties += b * b * (k == 2)
             D += (b - W[s ^ (1 << x)]) ** 2 * (k == 2)
         for L in (1, 2):
             long, short = crosses(B, s, G, L)
@@ -235,8 +236,8 @@ def contour_tests(n, m):
                 i = step % (len(w) - 1)
                 moved[closed, w[:i] + (w[i + 1], w[i]) + w[i + 2 :]] += u
             cost = sum(abs(mu[k] - moved[k]) for k in set(mu) | set(moved))
-            b = max(0, cost - 16 * (S + 2 * D + 2 * X))
-            assert b * b <= 16**2 * N * D
+            b = max(0, cost - 16 * (S + X))
+            assert b * b <= 16 * ties * D <= 16 * N * D
     assert all(stats[k] > 0 for k in ("strict", "new crossing", "swapped"))
     expected = {
         3: (5904, 3312, 1872, 144, 1296, 4032, 5040, 576, 2304, 7920),
@@ -257,7 +258,7 @@ def contour_tests(n, m):
     assert counts == expected[n]
     print(f"Side {n}, cutoff {m}: {1 << B.N} states, {counts[1]} retained roots")
     print(f"  Reversible {counts[8]}, strict {counts[6]}, new junctions {counts[7]}")
-    exchange_schedules(mu, B.N * Z, D, S, X, n)
+    exchange_schedules(mu, B.N * Z, D, S, X, ties, n)
     get.cache_clear()
     periodic_caps(B)
 
@@ -392,17 +393,18 @@ def drift_tests():
     rho = [sum(mass[moved(s, u)] for u in shift) for s in S]
     # Use square masses to keep the current test rational.
     Z = sum(r * r for r in rho)
-    D = J = loss = 0
+    D = J = loss = ties = 0
     for s, w in enumerate(rho):
         for x in range(B.N):
             v = s ^ (1 << x)
             diff = B.energy(s) - B.energy(v)
             if diff == 0:
                 D += (w - rho[v]) ** 2
+                ties += w * w
                 J += abs(w * w - rho[v] ** 2)
             if diff > 0:
                 loss += w * w * diff
-    assert J * J <= 4 * B.N * Z * D
+    assert J * J <= 4 * ties * D <= 4 * B.N * Z * D
     # Gradient and absolute-deviation drift tested for every sign and site.
     for weights in ([2, 1, 0, 1, 0, 0, 1, 0, 0], [1] * B.N, [1, 0, 0, 0, 0, 0, 0, 0, 0]):
         W = sum(weights)
@@ -479,6 +481,16 @@ def positive_association_tests():
                 sum(int(old != new and (opp > 2 or (opp == 2 and tie))) for tie in (0, 1))
             )
         assert sum(rates) == sum(int(old != int(k > 2 or k == 2 and tie)) for tie in (0, 1))
+
+    for gamma in (F(1, 7), F(1, 2), F(3, 4), F(1)):
+        for old, k in product((0, 1), range(5)):
+            opposite = 4 - k if old else k
+            actual = sum(
+                rate * int((k if new else 4 - k) >= threshold)
+                for new in (0, 1) if new != old
+                for threshold, rate in ((3, 1 - gamma), (2, gamma))
+            )
+            assert actual == (gamma if opposite == 2 else int(opposite > 2))
 
     # Increasing crossing events at independent inputs after several
     # random ordered proposals. Exact integer multiplicities.
@@ -605,11 +617,76 @@ def dependent_start():
     print("Dependent start: adjacent covariance 1/200")
 
 
+def gap_tests():
+    """Check changed states, including periodic seams and every possible stopping length."""
+    B = Square(25)
+    inspected, images, stops = {}, {}, set()
+    for L in (1, 2, 5):
+        assert 1 <= L < F(B.n, 4)
+        for h, sign, row in product((0, 11), (0, 1), product((0, 1), repeat=L - 1)):
+            # The dual origin lies between primal indices h-1 and h on both axes.
+            def index(x, y):
+                return B.idx((x + h, y + h))
+
+            def vertex(x, y):
+                return index(x - 1, y - 1)
+
+            def value(x, y):
+                if y == 1 and 1 <= x < L:
+                    return row[x - 1] ^ sign
+                return int((x >= 0) == (y >= 0)) ^ sign
+
+            state = source = sum(value(x, y) << index(x, y)
+                                 for x, y in product(range(-12, 13), repeat=2))
+            center = vertex(0, 0)
+            G = B.dual(source)
+            assert len(G[center]) == 4
+            for axis in DIR:
+                for i in range(1, L + 1):
+                    assert len(G[vertex(axis[0] * i, axis[1] * i)]) == 2
+            q = 0
+            for i in range(L):
+                x = index(i, 0)
+                bit = (state >> B.nb[x][3]) & 1
+                j = 0
+                while j <= L and ((state >> index(i - j, -1)) & 1) == bit:
+                    j += 1
+                assert j == i + 1
+                restored = state ^ sum(1 << index(a, 0) for a in range(i - j + 1, i))
+                assert source == restored
+                key = (L, state, x)
+                assert inspected.setdefault(key, (source, center)) == (source, center)
+                assert B.count(state, x) >= 2
+                if B.count(state, x) > 2:
+                    break
+                state ^= 1 << x
+                q += 1
+                G = B.dual(state)
+                gap = next(j for j in range(L + 1) if 0 in G[vertex(j, 0)])
+                assert gap == q
+                assert images.setdefault((L, state, center), (source, q)) == (source, q)
+                assert all((1 in G[vertex(0, j)]) == (j != 0) for j in range(-L, L))
+                assert all({1, 3}.intersection(G[vertex(0, j)]) for j in range(-L, L + 1))
+                assert all(G[vertex(-j, 0)] == (0, 2) for j in range(1, L + 1))
+                # Exclude other centers in the same image using necessary conditions only.
+                for a, b in product(range(1 - L, L), repeat=2):
+                    if not a and not b:
+                        continue
+                    vertical = all((1 in G[vertex(a, b + j)]) == (j != 0)
+                                   for j in range(-L, L))
+                    west = all(G[vertex(a - j, b)] == (0, 2) for j in range(1, L + 1))
+                    assert not (vertical and west)
+            stops.add((L, q))
+    assert stops == {(L, i) for L in (1, 2, 5) for i in range(1, L + 1)}
+    print(f"Long arms: {len(inspected)} inspections, {len(images)} gap images")
+
+
 def check_interfaces():
     contour_tests(3, 5)
     contour_tests(4, 6)
     structured_tests()
     large_torus_examples()
+    gap_tests()
     stripe_exchange()
     word_tests()
     drift_tests()
@@ -617,7 +694,7 @@ def check_interfaces():
     dependent_start()
 
 
-def exchange_schedules(mu, normalizer, D, S, X, n):
+def exchange_schedules(mu, normalizer, D, S, X, ties, n):
     """Maximize over adjacent choices independently at each type and length.
 
     The state weights and the four costs below are unnormalized integers.
@@ -640,7 +717,8 @@ def exchange_schedules(mu, normalizer, D, S, X, n):
             # including orbits with only one observed word.
             costs.append(2 * sum(max(0, mass - hist[swap(w)]) for w, mass in hist.items()))
         worst += max(costs)
-    assert max(0, worst - 16 * S - 32 * D - 32 * X) ** 2 <= 256 * normalizer * D
+    assert max(0, worst - 16 * (S + X)) ** 2 <= 16 * ties * D
+    assert ties <= normalizer
     expected = {
         3: (300, 361503, 253632, 18612, 112863, 43386),
         4: (144, 159382288, 65826700, 3980832, 49610373, 19790784),
@@ -683,7 +761,20 @@ def stripe_exchange():
     assert cost == F(4 * sum(abs(x * x - y * y) for x, y in zip(f, f[1:])), Z)
     assert cost == F(320, 1067) == 40 * ND
     # Both cost and D have been multiplied by the number n^2 of sites.
-    assert 0 < (cost - 32 * ND) and (cost - 32 * ND) ** 2 <= 256 * n * n * ND
+    assert cost > 32 * ND and cost**2 <= 16 * 4 * ND  # n^2 times the tie density is four.
+    # Independent small members of the same family, including a=1.
+    for a in range(1, 9):
+        length = 2 * a + 4
+        side = 10 * length + 2
+        hist = Counter()
+        for r in range(2, 2 * a + 1):
+            path = "E" + "N" * r + "W" + "N" * (side - r)
+            for loop in (path, path[::-1].translate(str.maketrans("NESW", "SWNE"))):
+                for j in range(len(loop)):
+                    hist[(loop + loop)[j:j + length]] += min(r - 1, 2 * a + 1 - r) ** 2
+        assert sum(hist.values()) * 3 == 2 * (side + 2) * (2 * a**3 + a)
+        assert 2 * sum(max(0, v - hist[w[1] + w[0] + w[2:]])
+                       for w, v in hist.items()) == 8 * a**2
     print(f"Stripe law, first exchange: scaled norm {cost}, scaled tie cost {ND}")
 
 
@@ -2091,6 +2182,7 @@ def entropy_checks():
             Z = sum(b * b for b in base)
             mass = [b * b / Z for b in base]
             diff = [F() for x in mass]
+            tie_diff = [F() for x in mass]
             S = D = delta = F()
             for s, w in enumerate(mass):
                 for i in range(N):
@@ -2105,6 +2197,8 @@ def entropy_checks():
                         S += w
                         delta += loss * w
                     else:
+                        tie_diff[v] += w
+                        tie_diff[s] -= w
                         D += (base[s] - base[v]) ** 2 / Z
             assert (
                 sum(diff) == 0
@@ -2113,6 +2207,10 @@ def entropy_checks():
             )
             hlow = sum(-z * log_bounds(x)[z > 0] for z, x in zip(diff, mass))
             assert hlow + logT[0] * delta + F(N, T * T) >= D
+            for gamma in (F(1, 7), F(3, 4), F(1)):
+                deriv = [u + (gamma - F(1, 2)) * v for u, v in zip(diff, tie_diff)]
+                low = sum(-z * log_bounds(x)[z > 0] for z, x in zip(deriv, mass))
+                assert low + logT[0] * delta + F(N, T * T) >= 2 * gamma * D
             Hhi = sum(-x * log_bounds(x)[0] for x in mass)
             assert Hhi - logT[0] * sum(x * y for x, y in zip(mass, energy)) <= log_bounds(2)[
                 0
@@ -2131,7 +2229,7 @@ def entropy_checks():
                     ell = 1 + int(bit(i, j + 1) == sign)
                     if all(bit(i + 1, j + k) != sign for k in range(ell)):
                         charge += w / ell**2
-            assert charge <= 6 * (S + D)
+            assert charge <= 4 * (S + D)
             trials += 1
     # Scale recursion. For d>=2 the ratio of a_{j+1}/a_j is <=2^d.
     for d in range(2, 9):

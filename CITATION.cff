@@ -1,5 +1,6 @@
 cff-version: 1.2.0
-message: "Please cite the article by Peiwei Wu and Qian Peng using the preferred citation below."
+type: software
+message: "The preferred citation identifies the first release. The README describes the expanded manuscript source."
 title: "Clustering in zero-temperature Glauber dynamics on the square lattice"
 authors:
   - family-names: Wu
@@ -13,7 +14,7 @@ contact:
   - family-names: Peng
     given-names: Qian
     email: qianpeng@student.unimelb.edu.au
-version: "v1.0.0"
+version: "1.0.1"
 date-released: "2026-12-28"
 keywords:
   - Glauber dynamics
@@ -33,5 +34,6 @@ preferred-citation:
       email: qianpeng@student.unimelb.edu.au
       orcid: "https://orcid.org/0009-0009-2486-2485"
   year: 2026
+  doi: "10.5281/zenodo.25704274"
   date-released: "2026-12-28"
   version: "v1.0.0"

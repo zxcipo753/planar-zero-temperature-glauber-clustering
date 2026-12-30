@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "v1.0.0",
+  "version": "1.0.1",
   "language": "eng",
   "creators": [
     {
@@ -15,12 +15,13 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "For zero-temperature Glauber dynamics on the square lattice with independent rate-one clocks and fair tie breaking, we prove that the density of disagreeing bonds tends to zero for every initial Bernoulli density in [0,1]. Equivalently, every fixed finite window is monochromatic with probability tending to one, without time averaging. This proves the clustering conjecture of Camia, De Santis and Newman and extends it to biased product laws. At density 1/2 the spin law converges weakly to the equal mixture of the two constant configurations, while almost surely every site flips infinitely often. The proof combines an entropy bound, local concentration of the cut density, exchanges of consecutive steps along domain walls and a planar crossing argument using positive association. For general biased input, clustering leaves the limiting mixture weight and almost sure fixation undecided.",
+  "description": "For nearest-neighbour zero-temperature Glauber dynamics on the square lattice with fair ties, the probability of disagreement across a bond tends to zero for every initial Bernoulli density. This proves the clustering conjecture of Camia, De Santis and Newman at density one half. At symmetry the spin law tends to the equal mixture of the two constant configurations and every site flips infinitely often almost surely. The proof uses entropy dissipation, exchanges of steps along a domain wall and planar intersection. Clustering alone leaves the limiting mixture weight undetermined for general biased input.",
   "keywords": [
     "Glauber dynamics",
     "stochastic Ising model",
     "clustering",
     "domain walls",
     "interacting particle systems"
-  ]
+  ],
+  "notes": "The first release, v1.0.0 of December 28, 2026, contains the qualitative product-law result. The expanded manuscript source adds a logarithmic decay bound uniform in the Bernoulli density. For translation-ergodic, quarter-turn invariant, positively associated initial laws and any fixed positive probability of flipping at a tie, it proves clustering, gives a logarithmic bound under polynomial decay of the spatially averaged initial covariance, and constructs examples with arbitrarily slow clustering in the general class."
 }

@@ -1,63 +1,54 @@
 # Clustering in zero-temperature Glauber dynamics on the square lattice
 
-[Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
+Peiwei Wu and Qian Peng
+
 December 28, 2026 · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the preprint](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
+[Expanded manuscript](main.tex) · [First-release PDF](main.pdf) · [Finite checks](verify.py) · [Citation](CITATION.cff)
+
+## Versions
+
+The [first release](https://doi.org/10.5281/zenodo.25704274), v1.0.0 of December 28, 2026, proves qualitative clustering for all Bernoulli densities with fair ties. The version and date fields in the citation and repository metadata identify that release. The [concept DOI](https://doi.org/10.5281/zenodo.25704273) groups releases.
+
+**The included PDF is the first release.** The expanded source of December 30, 2026 adds quantitative estimates, dependent initial laws, a wider range of tie rules and examples with arbitrarily slow convergence. The new results and the updated finite checks are in the source files. The manuscript retains its first-release date.
 
 ## Result
 
-Start the nearest-neighbour process on $\mathbb Z^2$ from independent spins of plus density $p$. Each rate-one update takes the majority of the four neighbours and uses a fresh fair sign in a tie. For every $p\in[0,1]$, Theorem 1 proves the ordinary limit
+Start the nearest-neighbour process on $\mathbb Z^2$ from independent spins of plus density $p$. At each rate-one ring the spin takes the majority of its four neighbours, with a fresh fair sign in a tie. Write $e_p(t)$ for the expected number of cuts from the origin in the two positive coordinate directions. The expanded Theorem 1 gives constants $C,\kappa>0$ such that
 
 $$
-e(t)=\sum_{i=1}^{2}\mathbb P_p\bigl(\sigma_t(0)\ne \sigma_t(e_i)\bigr)\longrightarrow 0
-\qquad (t\to\infty).
+\sup_{0\le p\le1} e_p(t)\le C(\log t)^{-\kappa}\qquad(t\ge2).
 $$
 
-Every fixed finite window is therefore monochromatic with probability tending to one, without time averaging. This proves the conjecture in [Camia, De Santis and Newman, Remark 5.1, equations (25)–(26)](https://arxiv.org/pdf/math/0103050#page=12) for the symmetric start and extends it to every product density.
+Every fixed finite window is monochromatic with probability tending to one, without time averaging. This proves the conjecture in [Camia, De Santis and Newman, Remark 5.1, equations (25)–(26)](https://arxiv.org/pdf/math/0103050#page=12) for the symmetric start and extends it to every product density.
 
-At $p=1/2$ the spin law converges weakly to the equal mixture of the two constant configurations. Corollary 2 also recovers the [Nanda–Newman–Stein theorem](https://doi.org/10.1090/trans2/198/13) that almost surely every site flips infinitely often. The probability of a flip at the origin in any fixed-length interval starting at time $t$ nevertheless tends to zero.
+At $p=1/2$ the spin law converges weakly to the equal mixture of the two constant configurations. Corollary 2 also recovers the [Nanda–Newman–Stein theorem](https://doi.org/10.1090/trans2/198/13) that almost surely every site flips infinitely often. For general biased input the theorem leaves the limiting mixture weight and [strict-majority fixation](https://doi.org/10.1007/s00440-009-0259-x) undecided.
 
-For general biased input, uniqueness of the limiting mixture weight remains open. It is equivalent to convergence of the one-site plus probability. [Morris's strict-majority fixation conjecture](https://doi.org/10.1007/s00440-009-0259-x) and clustering at all densities in dimensions $d\ge3$ also remain open.
+More generally, clustering holds for translation-invariant, translation-ergodic, quarter-turn invariant, positively associated initial laws independent of the dynamics. A tie may flip either current sign with the same fixed probability $\gamma\in(0,1]$. Polynomial decay of the spatially averaged initial covariance gives a logarithmic rate, in particular for finite-range dependence and for a quench from the critical zero-field Ising law on the square lattice. Without a quantitative hypothesis, a single law of any prescribed nontrivial density can have arbitrarily slow decay simultaneously for all these tie rules.
 
 ## Guide to the proof
 
-- Sections 2–3 select deterministic times at which the cut density in a growing box concentrates around its mean and the mass imbalance across tie moves is small.
-- Sections 4–6 bound the density of four-way junctions and compare rooted paths under adjacent exchanges. Proposition 8 counts the exceptional moves. Comparing two positions at a time yields long, nearly straight paths.
-- Section 7 uses paths of both signs along a central interface, positive association and a quarter-turn to contradict positive limiting cut density.
-- Sections 8–9 give the limiting laws, the trajectory argument and consequences for labelled cuts and the median process. Section 10 explains the finite checks.
+- Sections 2–3 choose a deterministic time at which a weighted cut density concentrates in a growing box and the imbalance across tie moves is small relative to the density.
+- Sections 4–6 count possible gaps opened at four-way junctions, compare rooted paths under adjacent exchanges and use two positions at a time to control deviations from a chord.
+- Section 7 combines positive association, quarter-turn symmetry and planar intersection to force a relative drop in the cut density. Iteration yields the rate.
+- Section 8 treats limiting laws, individual trajectories and examples. Section 9 gives consequences for labelled cuts and the median process. Section 10 explains the checks and a family showing the order of the exchange bound.
 
 ## Reproduction
 
-From the directory containing this README, run the following commands. The figures and bibliography are included in the LaTeX source. A TeX Live installation with the AMS packages, Latin Modern, microtype, geometry, booktabs, TikZ and hyperref suffices.
+Check the distributed files before rebuilding. Run the verifier with assertions enabled.
 
 ~~~sh
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-python3 verify.py
+shasum -a 256 -c SHA256SUMS.txt
+OMP_NUM_THREADS=1 python3 -B verify.py
 ~~~
 
-The verifier uses Python 3.8 or later and only the standard library. It generates all test data internally, uses no random sampling and requires enabled assertions. The optional `--verbose` flag prints the auxiliary numerical tables. A successful run exits with status zero and ends with the following line.
-
-~~~text
-PASS. All finite checks completed. The limiting arguments are analytic.
-~~~
-
-The exhaustive torus counts distinguish directed roots from adjacent positions on those roots.
+The manifest covers both manuscript files, the verifier, this README, the citation file and the Zenodo metadata. The verifier uses Python 3.8 or later and only the standard library. It generates the data internally. The optional flag `--verbose` prints auxiliary tables.
 
 | Side | Path cutoff | Spin states | Retained roots | Reversible turns | Strict turns | New junctions |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 3 | 5 | 512 | 3,312 | 2,304 | 5,040 | 576 |
 | 4 | 6 | 65,536 | 438,272 | 303,616 | 829,440 | 216,064 |
 
-The small tori include winding loops. The verifier separately checks three configurations of side 120 with cutoff 10, a weighted stripe law of side 900, all 21,840 direction words of lengths two through seven, cap recovery, entropy and drift inequalities, and finite association examples. It also runs auxiliary tests of energy transport, update histories and threshold couplings. These computations check finite identities and examples. The general bounds, choice of times, growing-box concentration, planar intersection and limiting arguments are proved analytically.
+The last three columns count positions on retained paths. The small tori include winding loops. Further checks cover gap recovery on large tori, stripe weights, all 21,840 direction words of lengths two through seven, entropy and drift inequalities, update rules, association and threshold couplings. The mathematical proof is analytic and independent of these tests. Only the critical Ising example uses the [critical magnetization estimate](https://arxiv.org/pdf/1202.2838v3#page=6) of Chelkak, Hongler and Izyurov.
 
-## Integrity
-
-To check the distributed copies before rebuilding the PDF, run the following command from this directory.
-
-~~~sh
-shasum -a 256 -c SHA256SUMS.txt
-~~~
-
-The manifest contains the SHA-256 digests of the manuscript, its source, the verifier, this README and the citation file. It identifies itself in a comment and excludes the separate Zenodo metadata file.
+To typeset the expanded manuscript in a separate directory, copy `main.tex` there and run pdfLaTeX twice. The source includes both figures and the bibliography. It uses the AMS packages, Latin Modern, microtype, geometry, booktabs, TikZ and hyperref.
